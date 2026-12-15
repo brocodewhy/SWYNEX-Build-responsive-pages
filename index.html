@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simulated service booking experience using fictional practice data.">
+  <title>Form & Flow — Service booking demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Form and Flow home"><span class="brand-mark">f.</span><span>form<span class="brand-amp">&</span>flow</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#services">Explore services</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <a class="header-cta" href="#services">Book a service <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> SIMPLE BOOKINGS. BETTER DAYS.</p>
+        <h1>Make time for<br><span>what matters.</span></h1>
+        <p class="hero-description">Find a service, choose a time that works, and you’re all set. A calm, simple way to book your next appointment.</p>
+        <a class="primary-button" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+        <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i>✳</i><i>✦</i><i>◒</i></span><span>Thoughtfully simple, from start to finish.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract decorative illustration">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card"><span class="art-card-label">YOUR TIME, WELL SPENT</span><div class="art-sun">✳</div><div class="art-card-bottom"><strong>A little more<br>room to breathe.</strong><span>01 / 03</span></div></div>
+        <div class="floating-note note-top">✦ &nbsp; Your day, your way</div>
+        <div class="floating-note note-bottom"><span class="note-check">✓</span><span><b>Easy booking</b><small>Just a few simple steps</small></span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Booking features">
+      <div><span>✳</span> Straightforward choices</div><div><span>◷</span> Clear time slots</div><div><span>↗</span> Simple booking flow</div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE SERVICE MENU</p><h2>Find your <em>fit.</em></h2><p class="section-subtitle">A few good options to get you started.</p></div>
+        <span class="result-count" id="result-count" aria-live="polite">Loading services…</span>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search services</span><input id="search" type="search" placeholder="Search services…" autocomplete="off"></label>
+        <label class="filter-label" for="slot-filter">Available time</label>
+        <select id="slot-filter"><option value="all">All time slots</option></select>
+        <label class="filter-label" for="sort-by">Sort by</label>
+        <select id="sort-by"><option value="default">Recommended</option><option value="price-low">Price: low to high</option><option value="duration-low">Duration: shortest</option></select>
+      </div>
+      <div id="service-grid" class="service-grid" aria-live="polite" aria-busy="true">
+        <div class="loading-card">Preparing the service list…</div>
+      </div>
+      <p id="empty-state" class="empty-state" hidden>No services match those filters. Try a different search or time.</p>
+      <p class="data-note">Demo catalogue · fictional practice records supplied for this assignment.</p>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div><p class="eyebrow">NO FUSS, JUST FLOW</p><h2>Three steps.<br><em>That’s it.</em></h2></div>
+      <div class="steps">
+        <article><span>01</span><div><h3>Choose a service</h3><p>Browse the available options and find the one that suits you.</p></div></article>
+        <article><span>02</span><div><h3>Pick your time</h3><p>Select one of the time slots listed for that service.</p></div></article>
+        <article><span>03</span><div><h3>Review your booking</h3><p>Check the details and see an on-screen confirmation.</p></div></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">f.</span><span>form<span class="brand-amp">&</span>flow</span></a><p>Practice project · Fictional data · No real bookings are made.</p><a href="#main">Back to top ↑</a></footer>
+
+  <dialog id="booking-dialog" aria-labelledby="dialog-title">
+    <form id="booking-form" method="dialog">
+      <button class="dialog-close" type="button" aria-label="Close booking dialog">×</button>
+      <p class="eyebrow">ONE LAST STEP</p><h2 id="dialog-title">Review your booking.</h2>
+      <div class="booking-summary" id="booking-summary"></div>
+      <input type="hidden" id="selected-service-id">
+      <label for="customer-name">Your name <span aria-hidden="true">*</span></label>
+      <input id="customer-name" name="customer-name" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Enter your name">
+      <label for="booking-slot">Available time <span aria-hidden="true">*</span></label>
+      <select id="booking-slot" required></select>
+      <button class="primary-button confirm-button" type="submit">Confirm demo booking <span aria-hidden="true">↗</span></button>
+      <p class="form-disclaimer">Demo only. Your details are not sent or saved.</p>
+    </form>
+  </dialog>
+
+  <dialog id="confirmation-dialog" aria-labelledby="confirmation-title">
+    <div class="confirmation-content"><div class="success-icon" aria-hidden="true">✓</div><p class="eyebrow">LOOKS GOOD</p><h2 id="confirmation-title">Your demo booking<br>is ready.</h2><p id="confirmation-copy"></p><button class="primary-button" id="done-button">Done <span aria-hidden="true">✓</span></button><p class="form-disclaimer">This is a simulated confirmation, not a real appointment.</p></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

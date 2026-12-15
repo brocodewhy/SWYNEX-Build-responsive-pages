@@ -1,0 +1,7 @@
+{
+  "service_id": "SERVICE-0001",
+  "name": "Sample A",
+  "duration_min": -5,
+  "price": 306,
+  "available_slot": "11:00"
+}

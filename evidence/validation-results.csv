@@ -1,0 +1,5 @@
+
+Test_ID,Test_Case,Input,Expected_Result,Observed_Result,Status,Evidence
+TC-01,Normal Input,24 valid service records,All 24 service cards should be displayed,All 24 records displayed and desktop/mobile layouts checked,PASS,test-01-normal-input.png
+TC-02,Empty Input,Empty JSON array [],No service cards should appear and empty state should be displayed,No service cards displayed; empty-state message appeared,PASS,test-02-empty-input.png
+TC-03,Invalid Duration,duration_min = -5,Invalid record should be rejected and validation error displayed,One invalid record detected and service list loading rejected,PASS,test-03-invalid-duration.png
